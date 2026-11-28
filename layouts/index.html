@@ -1,0 +1,9 @@
+{{ define "main" }}
+  {{ $layout := .Site.Params.homepage.layout | default "page" }}
+  {{ $partial := printf "home/%s.html" $layout }}
+  {{ if templates.Exists (printf "partials/%s" $partial) }}
+    {{ partial $partial . }}
+  {{ else }}
+    {{ partial "home/page.html" . }}
+  {{ end }}
+{{ end }}

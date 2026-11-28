@@ -1,0 +1,20 @@
+{{ $section := .CurrentSection }}
+{{ if and $section $section.Params.microsite }}
+  {{ $accent := printf "%s" ($section.Params.accent | default "") }}
+  {{ $rgb := printf "%s" ($section.Params.accentRGB | default "") }}
+  {{ $dark := printf "%s" ($section.Params.accentOnDark | default "") }}
+  {{ $accentOK := findRE `^#[0-9A-Fa-f]{6}$` $accent }}
+  {{ $rgbOK := findRE `^[0-9]{1,3}, [0-9]{1,3}, [0-9]{1,3}$` $rgb }}
+  {{ $darkOK := findRE `^#[0-9A-Fa-f]{6}$` $dark }}
+  {{ if and (gt (len $accentOK) 0) (gt (len $rgbOK) 0) }}
+    <style>
+      :root {
+        --series-accent: {{ $accent }};
+        --color-primary-600: {{ $rgb }};
+        {{ if gt (len $darkOK) 0 }}
+          --series-accent-on-dark: {{ $dark }};
+        {{ end }}
+      }
+    </style>
+  {{ end }}
+{{ end }}

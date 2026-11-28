@@ -1,0 +1,35 @@
+{{ $page := .page }}
+{{ $name := .name }}
+{{ $alt := .alt | default "" }}
+{{ $eager := .eager | default false }}
+{{ $sizes := .sizes | default "100vw" }}
+{{ $img := $page.Resources.GetMatch $name }}
+{{ if not $img }}
+  {{ errorf "Missing image %q on %s" $name $page.RelPermalink }}
+{{ end }}
+{{ if eq (strings.TrimSpace $alt) "" }}
+  {{ errorf "Missing alt text for %q on %s" $name $page.RelPermalink }}
+{{ end }}
+{{ $srcset := slice }}
+{{ $fallback := $img }}
+{{ range $w := slice 480 720 }}
+  {{ if lt $w $img.Width }}
+    {{ $resized := $img.Resize (printf "%dx webp q75" $w) }}
+    {{ $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $resized.Width) }}
+    {{ if eq $w 720 }}
+      {{ $fallback = $resized }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) }}
+<img
+  class="reading-img nozoom"
+  src="{{ $fallback.RelPermalink }}"
+  srcset="{{ delimit $srcset ", " }}"
+  sizes="{{ $sizes }}"
+  width="{{ $fallback.Width }}"
+  height="{{ $fallback.Height }}"
+  alt="{{ $alt }}"
+  draggable="false"
+  decoding="async"
+  {{ if $eager }}loading="eager" fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
