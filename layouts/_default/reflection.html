@@ -1,0 +1,100 @@
+{{ define "main" }}
+  {{ $pages := sort .CurrentSection.RegularPages "Params.order" "asc" }}
+  {{ $prev := false }}
+  {{ $next := false }}
+  {{ range $i, $p := $pages }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}
+      {{ if gt $i 0 }}
+        {{ $prev = index $pages (sub $i 1) }}
+      {{ end }}
+      {{ if lt $i (sub (len $pages) 1) }}
+        {{ $next = index $pages (add $i 1) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  <article class="reflection">
+    <header class="reflection-header">
+      <p class="ui-kicker">
+        <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.theme }}
+        <p class="reflection-dek">{{ . }}</p>
+      {{ end }}
+    </header>
+
+    {{ $slides := .Params.slides }}
+    {{ $many := gt (len $slides) 1 }}
+    <div
+      class="reading-gallery"
+      data-gallery
+      {{ if $many }}role="region" aria-roledescription="gallery" aria-label="{{ .Title }}"{{ end }}>
+      <div
+        class="reading-gallery__viewport"
+        data-gallery-viewport
+        {{ if $many }}tabindex="0"{{ end }}>
+        {{ range $i, $slide := $slides }}
+          <figure class="reading-gallery__slide">
+            {{ partial "reading-image.html" (dict
+              "page" $
+              "name" $slide.file
+              "alt" $slide.alt
+              "eager" (eq $i 0)
+              "sizes" "(min-width: 48rem) 28rem, 92vw"
+            ) }}
+          </figure>
+        {{ end }}
+      </div>
+      {{ if $many }}
+        {{ $galleryJS := resources.Get "js/gallery.js" | minify | fingerprint }}
+        <div class="reading-gallery__bar">
+          <button type="button" class="reading-gallery__move" data-gallery-prev aria-label="Previous image" disabled aria-disabled="true">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="reading-gallery__dots">
+            {{ range $i, $_ := $slides }}
+              <button type="button" class="reading-gallery__dot" data-gallery-dot aria-label="Show image" {{ if eq $i 0 }}aria-current="true"{{ end }}></button>
+            {{ end }}
+          </div>
+          <button type="button" class="reading-gallery__move" data-gallery-next aria-label="Next image">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <script src="{{ $galleryJS.RelPermalink }}" integrity="{{ $galleryJS.Data.Integrity }}" defer></script>
+      {{ end }}
+    </div>
+
+    {{ with .Params.verses }}
+      <section class="scripture" aria-labelledby="scripture-heading">
+        <h2 id="scripture-heading">Scripture</h2>
+        <ul>
+          {{ range . }}
+            <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+
+    <div class="reflection-caption prose">
+      {{ .Content }}
+    </div>
+
+    {{ if or $prev $next }}
+      <nav class="reading-pager" aria-label="More reflections">
+        {{ with $prev }}
+          <a class="reading-pager__prev" href="{{ .RelPermalink }}">
+            <span class="reading-pager__label">Previous</span>
+            <span class="reading-pager__title">{{ .Title }}</span>
+          </a>
+        {{ end }}
+        {{ with $next }}
+          <a class="reading-pager__next" href="{{ .RelPermalink }}">
+            <span class="reading-pager__label">Next</span>
+            <span class="reading-pager__title">{{ .Title }}</span>
+          </a>
+        {{ end }}
+      </nav>
+    {{ end }}
+  </article>
+{{ end }}

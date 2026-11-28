@@ -1,0 +1,35 @@
+[[main]]
+  name = "Home"
+  url = "/"
+  title = "Home"
+  weight = 10
+
+[[main]]
+  name = "Series"
+  url = "/series/"
+  title = "Series"
+  weight = 20
+
+[[main]]
+  name = "About"
+  url = "/about/"
+  title = "About"
+  weight = 30
+
+[[main]]
+  name = "Resources"
+  url = "/resources/"
+  title = "Resources"
+  weight = 40
+
+[[footer]]
+  name = "About"
+  url = "/about/"
+  title = "About"
+  weight = 10
+
+[[footer]]
+  name = "Resources"
+  url = "/resources/"
+  title = "Resources"
+  weight = 20

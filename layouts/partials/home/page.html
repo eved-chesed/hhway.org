@@ -1,0 +1,7 @@
+<article class="landing">
+  <h1 class="sr-only">{{ .Title }}</h1>
+  <div class="landing-welcome prose">
+    {{ .Content }}
+  </div>
+  {{ partial "series-directory.html" (dict "showHeading" true) }}
+</article>

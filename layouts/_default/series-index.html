@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <article class="quiet-page">
+    <h1>{{ .Title }}</h1>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    {{ partial "series-directory.html" (dict "showHeading" false) }}
+  </article>
+{{ end }}

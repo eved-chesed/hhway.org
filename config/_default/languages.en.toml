@@ -1,0 +1,12 @@
+disabled = false
+locale = "en"
+label = "English"
+weight = 1
+title = "Humble Heart"
+
+[params]
+  description = "Short reflections on humility and the heart of God."
+  copyright = "© { year } Humble Heart"
+
+  [params.author]
+    name = "Humble Heart"

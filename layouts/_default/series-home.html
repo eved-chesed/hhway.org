@@ -1,0 +1,32 @@
+{{ define "main" }}
+  <article class="series-home">
+    <header class="series-hero">
+      <p class="ui-kicker"><a href="{{ "/" | relLangURL }}">Humble Heart</a></p>
+      <h1>{{ .Title }}</h1>
+      <div class="series-lede prose">
+        {{ .Content }}
+      </div>
+    </header>
+    {{ $posts := sort .RegularPages "Params.order" "asc" }}
+    <ul class="card-grid">
+      {{ range $i, $post := $posts }}
+        {{ $alt := $post.Title }}
+        {{ with index $post.Params.slides 0 }}
+          {{ with .alt }}{{ $alt = . }}{{ end }}
+        {{ end }}
+        <li>
+          <a class="post-card" href="{{ $post.RelPermalink }}">
+            {{ partial "reading-image.html" (dict
+              "page" $post
+              "name" "cover.webp"
+              "alt" $alt
+              "eager" (lt $i 2)
+              "sizes" "(min-width: 48rem) 36vw, 92vw"
+            ) }}
+            <span class="post-card__title">{{ $post.Title }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </article>
+{{ end }}

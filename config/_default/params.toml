@@ -1,0 +1,50 @@
+# Parchment Reading Room. See docs/brand.md and assets/css/schemes/parchment.css.
+colorScheme = "parchment"
+defaultAppearance = "light"
+autoSwitchAppearance = false
+
+enableSearch = false
+disableImageZoom = true
+disableTextInHeader = true
+highlightCurrentMenuArea = true
+
+logo = "logo/wordmark-transparent.png"
+
+defaultAccent = "#9F5434"
+defaultAccentOnDark = "#C98458"
+
+[header]
+  layout = "basic"
+
+[footer]
+  showMenu = true
+  showCopyright = true
+  showThemeAttribution = true
+  showAppearanceSwitcher = false
+  showScrollToTop = true
+
+[homepage]
+  layout = "page"
+  showRecent = false
+
+[article]
+  showDate = false
+  showDateUpdated = false
+  showAuthor = false
+  showHero = false
+  showBreadcrumbs = false
+  showPagination = false
+  showReadingTime = false
+  showWordCount = false
+  showTaxonomies = false
+  showTableOfContents = false
+  showRelatedContent = false
+  showZenMode = false
+
+[list]
+  showHero = false
+  showBreadcrumbs = false
+  showSummary = false
+  groupByYear = false
+  cardView = false
+  showTableOfContents = false

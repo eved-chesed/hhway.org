@@ -1,0 +1,44 @@
+{{ $showHeading := true }}
+{{ if isset . "showHeading" }}
+  {{ $showHeading = .showHeading }}
+{{ end }}
+{{ $series := where site.Sections "Params.microsite" true }}
+{{ $series = sort $series "Weight" "asc" }}
+<section class="series-directory" {{ if $showHeading }}aria-labelledby="series-directory-heading"{{ else }}aria-label="Series"{{ end }}>
+  {{ if $showHeading }}
+    <h2 id="series-directory-heading" class="series-directory__heading">Series</h2>
+  {{ end }}
+  {{ if eq (len $series) 0 }}
+    <p>No series yet.</p>
+  {{ else }}
+    <ul class="series-directory__list">
+      {{ range $series }}
+        {{ $posts := sort .RegularPages "Params.order" "asc" }}
+        <li>
+          <a class="series-card" href="{{ .RelPermalink }}">
+            {{ if gt (len $posts) 0 }}
+              {{ $coverPage := index $posts 0 }}
+              {{ $alt := $coverPage.Title }}
+              {{ with index $coverPage.Params.slides 0 }}
+                {{ with .alt }}{{ $alt = . }}{{ end }}
+              {{ end }}
+              {{ partial "reading-image.html" (dict
+                "page" $coverPage
+                "name" "cover.webp"
+                "alt" $alt
+                "eager" true
+                "sizes" "8rem"
+              ) }}
+            {{ end }}
+            <span>
+              <span class="series-card__title">{{ .Title }}</span>
+              {{ with .Params.summary }}
+                <p class="series-card__summary">{{ . }}</p>
+              {{ end }}
+            </span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ end }}
+</section>

@@ -1,0 +1,42 @@
+# Humble Heart (hhway.org)
+# Hugo extended 0.170.1 + Blowfish v3.11.0 (themes/blowfish).
+# Blowfish allows Hugo >= 0.167.0 and <= 0.170.1.
+
+baseURL = "https://hhway.org/"
+theme = "blowfish"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+pluralizeListTitles = false
+summaryLength = 40
+buildDrafts = false
+buildFuture = false
+enableEmoji = false
+timeout = "180s"
+# Blowfish defines tag/category/author/series taxonomies. This site does not
+# use them, and a "series" taxonomy would collide with /series/.
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+  pagerSize = 60
+
+[imaging]
+  anchor = "Smart"
+  resampleFilter = "Lanczos"
+  [imaging.webp]
+    quality = 75
+    hint = "photo"
+  [imaging.jpeg]
+    quality = 75
+
+# GitHub Actions passes --cacheDir. Keep processed images in that cache.
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true

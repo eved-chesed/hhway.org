@@ -1,0 +1,42 @@
+/* Parchment Reading Room
+   Brand anchors (do not replace these roles):
+   parchment #F6EFE0, paper #FFF9F0, ink #2A241C,
+   terracotta #9F5434, clay #C98458, olive #4F5330.
+   The 50–900 steps are tonal mixes so Blowfish/Tailwind has a full scale.
+   Clay is primary-400, the accent used on dark grounds. */
+
+:root {
+  --color-neutral: 246, 239, 224;
+  --color-neutral-50: 255, 249, 240;
+  --color-neutral-100: 250, 244, 232;
+  --color-neutral-200: 236, 226, 208;
+  --color-neutral-300: 214, 200, 176;
+  --color-neutral-400: 168, 152, 128;
+  --color-neutral-500: 122, 108, 90;
+  --color-neutral-600: 90, 78, 64;
+  --color-neutral-700: 66, 56, 46;
+  --color-neutral-800: 42, 36, 28;
+  --color-neutral-900: 42, 36, 28;
+
+  --color-primary-50: 250, 241, 235;
+  --color-primary-100: 243, 224, 212;
+  --color-primary-200: 228, 196, 176;
+  --color-primary-300: 212, 164, 136;
+  --color-primary-400: 201, 132, 88;
+  --color-primary-500: 176, 104, 68;
+  --color-primary-600: 159, 84, 52;
+  --color-primary-700: 128, 64, 38;
+  --color-primary-800: 102, 50, 30;
+  --color-primary-900: 74, 36, 22;
+
+  --color-secondary-50: 242, 242, 232;
+  --color-secondary-100: 226, 227, 208;
+  --color-secondary-200: 196, 198, 168;
+  --color-secondary-300: 158, 160, 124;
+  --color-secondary-400: 118, 122, 84;
+  --color-secondary-500: 96, 100, 62;
+  --color-secondary-600: 79, 83, 48;
+  --color-secondary-700: 62, 66, 36;
+  --color-secondary-800: 46, 49, 26;
+  --color-secondary-900: 32, 34, 18;
+}
