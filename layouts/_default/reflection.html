@@ -15,8 +15,8 @@
 
   <article class="reflection">
     <header class="reflection-header">
-      <p class="ui-kicker">
-        <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>
+      <p class="contents-link-row">
+        <a class="contents-link" href="{{ .CurrentSection.RelPermalink }}">Contents</a>
       </p>
       <h1>{{ .Title }}</h1>
       {{ with .Params.theme }}
@@ -96,5 +96,8 @@
         {{ end }}
       </nav>
     {{ end }}
+    <p class="contents-return">
+      <a class="contents-link" href="{{ .CurrentSection.RelPermalink }}">Contents</a>
+    </p>
   </article>
 {{ end }}
