@@ -1,4 +1,7 @@
 {{ define "main" }}
+  {{ $posts := sort .RegularPages "Params.order" "asc" }}
+  {{ $withWeek := where $posts "Params.week" "ne" nil }}
+  {{ $groupByWeek := and (gt (len $posts) 0) (eq (len $withWeek) (len $posts)) }}
   <article class="series-home">
     <header class="series-hero">
       <p class="ui-kicker"><a href="{{ "/" | relLangURL }}">Humble Heart</a></p>
@@ -7,26 +10,38 @@
         {{ .Content }}
       </div>
     </header>
-    {{ $posts := sort .RegularPages "Params.order" "asc" }}
-    <ul class="card-grid">
-      {{ range $i, $post := $posts }}
-        {{ $alt := $post.Title }}
-        {{ with index $post.Params.slides 0 }}
-          {{ with .alt }}{{ $alt = . }}{{ end }}
-        {{ end }}
-        <li>
-          <a class="post-card" href="{{ $post.RelPermalink }}">
-            {{ partial "reading-image.html" (dict
-              "page" $post
-              "name" "cover.webp"
-              "alt" $alt
-              "eager" (lt $i 2)
-              "sizes" "(min-width: 48rem) 36vw, 92vw"
-            ) }}
-            <span class="post-card__title">{{ $post.Title }}</span>
-          </a>
-        </li>
+    {{ if $groupByWeek }}
+      {{ $weeks := slice }}
+      {{ range $posts }}
+        {{ $weeks = $weeks | append (printf "%v" .Params.week) }}
       {{ end }}
-    </ul>
+      {{ range $weeks | uniq }}
+        {{ $label := . }}
+        <h2 class="toc-week">{{ $label }}</h2>
+        <ol class="toc">
+          {{ range $posts }}
+            {{ if eq (printf "%v" .Params.week) $label }}
+            <li value="{{ .Params.order }}">
+              <a href="{{ .RelPermalink }}">
+                <span class="toc__num" aria-hidden="true">{{ .Params.order }}</span>
+                <span class="toc__title">{{ .Title }}</span>
+              </a>
+            </li>
+            {{ end }}
+          {{ end }}
+        </ol>
+      {{ end }}
+    {{ else }}
+      <ol class="toc">
+        {{ range $posts }}
+          <li value="{{ .Params.order }}">
+            <a href="{{ .RelPermalink }}">
+              <span class="toc__num" aria-hidden="true">{{ .Params.order }}</span>
+              <span class="toc__title">{{ .Title }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ol>
+    {{ end }}
   </article>
 {{ end }}
