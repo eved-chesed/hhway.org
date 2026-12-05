@@ -1,6 +1,12 @@
 <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
-  {{ if .Site.Params.Logo }}
-    {{ $logo := resources.Get .Site.Params.Logo }}
+  {{ $master := true }}
+  {{ with .CurrentSection }}
+    {{ if .Params.microsite }}{{ $master = false }}{{ end }}
+  {{ end }}
+  {{ $logoPath := .Site.Params.Logo }}
+  {{ if $master }}{{ $logoPath = "logo/wordmark-on-navy.png" }}{{ end }}
+  {{ if $logoPath }}
+    {{ $logo := resources.Get $logoPath }}
     {{ if $logo }}
       <div>
         <a href="{{ "" | relLangURL }}" class="flex">

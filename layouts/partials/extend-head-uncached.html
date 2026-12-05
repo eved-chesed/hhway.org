@@ -1,3 +1,14 @@
+{{ $master := true }}
+{{ with .CurrentSection }}
+  {{ if .Params.microsite }}{{ $master = false }}{{ end }}
+{{ end }}
+{{ if $master }}
+  <script>
+    document.documentElement.classList.remove("dark");
+    document.documentElement.setAttribute("data-default-appearance", "light");
+    document.documentElement.setAttribute("data-auto-appearance", "false");
+  </script>
+{{ end }}
 {{ $section := .CurrentSection }}
 {{ if and $section $section.Params.microsite }}
   {{ $accent := printf "%s" ($section.Params.accent | default "") }}
