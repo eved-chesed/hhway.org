@@ -14,18 +14,25 @@
     <ul class="series-directory__list">
       {{ range $series }}
         {{ $posts := sort .RegularPages "Params.order" "asc" }}
+        {{ $coverPage := false }}
+        {{ $coverAlt := .Title }}
+        {{ if .Resources.GetMatch "cover.webp" }}
+          {{ $coverPage = . }}
+          {{ with .Params.coverAlt }}{{ $coverAlt = . }}{{ end }}
+        {{ else if gt (len $posts) 0 }}
+          {{ $coverPage = index $posts 0 }}
+          {{ $coverAlt = $coverPage.Title }}
+          {{ with index $coverPage.Params.slides 0 }}
+            {{ with .alt }}{{ $coverAlt = . }}{{ end }}
+          {{ end }}
+        {{ end }}
         <li>
           <a class="series-card" href="{{ .RelPermalink }}">
-            {{ if gt (len $posts) 0 }}
-              {{ $coverPage := index $posts 0 }}
-              {{ $alt := $coverPage.Title }}
-              {{ with index $coverPage.Params.slides 0 }}
-                {{ with .alt }}{{ $alt = . }}{{ end }}
-              {{ end }}
+            {{ with $coverPage }}
               {{ partial "reading-image.html" (dict
-                "page" $coverPage
+                "page" .
                 "name" "cover.webp"
-                "alt" $alt
+                "alt" $coverAlt
                 "eager" true
                 "sizes" "8rem"
               ) }}

@@ -1,0 +1,73 @@
+{{ define "main" }}
+  <article class="gwu-page">
+    <section class="gwu-hero" aria-labelledby="gwu-title">
+      <picture class="gwu-hero__art">
+        <source srcset="{{ "/images/god-with-us/hero-cobalt.webp" | relURL }}" type="image/webp">
+        <img
+          src="{{ "/images/god-with-us/hero-cobalt.png" | relURL }}"
+          width="1920"
+          height="1080"
+          alt="Shepherds on a hillside under a cobalt night sky, looking toward a radiant star."
+          decoding="async"
+          fetchpriority="high">
+      </picture>
+      <div class="gwu-hero__veil" aria-hidden="true"></div>
+      <div class="gwu-hero__copy">
+        <p class="gwu-eyebrow">A Nativity Audio Story</p>
+        <h1 id="gwu-title" class="gwu-title">God <em>With Us</em></h1>
+        <div class="gwu-hero__actions">
+          <a class="gwu-btn gwu-btn--listen" href="#listen">
+            <span class="gwu-btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.14v13.72L19.12 12 8 5.14z"/></svg>
+            </span>
+            Listen
+          </a>
+          <a class="gwu-btn gwu-btn--read" href="#read">Read</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="listen" class="gwu-listen" aria-labelledby="gwu-listen-heading">
+      <div class="gwu-player">
+        <div class="gwu-player__meta">
+          <h2 id="gwu-listen-heading">Listen to the story</h2>
+          <p class="gwu-player__duration">19:02</p>
+        </div>
+        <audio class="gwu-player__audio" controls preload="metadata">
+          <source src="{{ "/audio/god-with-us/god-with-us.m4a" | relURL }}" type="audio/mp4">
+          <source src="{{ "/audio/god-with-us/god-with-us.mp3" | relURL }}" type="audio/mpeg">
+          Your browser does not support the audio element. You can download the recording below.
+        </audio>
+        <p class="gwu-player__downloads">
+          <a href="{{ "/audio/god-with-us/god-with-us.m4a" | relURL }}" download="god-with-us.m4a">Download M4A <span>18.0 MB</span></a>
+          <a href="{{ "/audio/god-with-us/god-with-us.mp3" | relURL }}" download="god-with-us.mp3">Download MP3 <span>17.4 MB</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section id="read" class="gwu-read" aria-labelledby="gwu-read-heading">
+      <h2 id="gwu-read-heading" class="gwu-read__heading">The story</h2>
+      <div class="gwu-story">
+        {{ partial "god-with-us-story.html" . }}
+      </div>
+    </section>
+
+    <section class="gwu-notes" aria-labelledby="gwu-notes-heading">
+      <h2 id="gwu-notes-heading">Footnotes, Sources &amp; Credits</h2>
+
+      <h3>Sources</h3>
+      <p>This narrative draws on Scripture from Luke 1–2 and Matthew 2 (NASB) and historical and spiritual background from Ellen G. White, <cite>The Desire of Ages</cite>, Chapters 4 (“Unto You a Saviour”) and 6 (“We Have Seen His Star”).</p>
+      <p class="gwu-notes__fine">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995, 2020 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.Lockman.org">www.Lockman.org</a></p>
+
+      <h3>Audio Attribution &amp; Licenses</h3>
+      <ul>
+        <li>“Campfire sound ambience” by Glaneur de sons, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg">https://commons.wikimedia.org/wiki/File:Campfire_sound_ambience.ogg</a></li>
+        <li>Mendelssohn, String Symphony No. 11 in F major, III. Adagio, performed by the Seoul Philharmonic Orchestra, licensed under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:The_Seoul_Philharmonic_Orchestra_-_Mendelssohn%27s_String_Symphony_No._11_in_F_major,_MWV_N_11_-_III._Adagio.ogg">https://commons.wikimedia.org/wiki/File:The_Seoul_Philharmonic_Orchestra_-_Mendelssohn%27s_String_Symphony_No._11_in_F_major,_MWV_N_11_-_III._Adagio.ogg</a></li>
+      </ul>
+      <p>The solo piano and night wind recordings are Public Domain / CC0.</p>
+
+      <h3>Release note</h3>
+      <p>© Humble Heart. This recording and text are free to share for personal, family, and church listening.</p>
+    </section>
+  </article>
+{{ end }}
