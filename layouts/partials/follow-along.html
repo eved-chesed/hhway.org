@@ -1,0 +1,24 @@
+{{ $lede := .lede | default "Follow along for daily Scripture & reflections" }}
+{{ $headingID := .headingID | default "follow-along-heading" }}
+{{ with hugo.Data.social.accounts }}
+  <section class="follow-along" aria-labelledby="{{ $headingID }}">
+    <p id="{{ $headingID }}" class="follow-along__lede">{{ $lede }}</p>
+    <ul class="follow-along__list">
+      {{ range . }}
+        <li>
+          <a
+            class="follow-along__pill"
+            href="{{ .url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="{{ .aria }}">
+            <span class="follow-along__icon" aria-hidden="true">
+              {{ partial "social-icon.html" .id }}
+            </span>
+            <span class="follow-along__name">{{ .name }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}

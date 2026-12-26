@@ -1,0 +1,7 @@
+{{/* Monochrome inline SVG. Color comes from currentColor on the parent link. */}}
+{{ $id := . }}
+{{ $file := $id }}
+{{ if eq $id "x" }}{{ $file = "x-twitter" }}{{ end }}
+{{ with resources.Get (printf "icons/%s.svg" $file) }}
+  {{- .Content | safeHTML -}}
+{{ end }}

@@ -1,0 +1,21 @@
+{{ with hugo.Data.social.accounts }}
+  <nav class="social-follow" aria-label="Follow Humble Heart">
+    <p class="social-follow__label">Follow Humble Heart</p>
+    <ul class="social-follow__list">
+      {{ range . }}
+        <li>
+          <a
+            class="social-follow__link"
+            href="{{ .url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="{{ .aria }}">
+            <span class="social-follow__icon" aria-hidden="true">
+              {{ partial "social-icon.html" .id }}
+            </span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </nav>
+{{ end }}

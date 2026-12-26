@@ -4,4 +4,8 @@
     {{ .Content }}
   </div>
   {{ partial "series-directory.html" (dict "showHeading" true) }}
+  {{ partial "follow-along.html" (dict
+    "lede" "Follow along for daily Scripture & reflections"
+    "headingID" "home-follow-along-heading"
+  ) }}
 </article>
