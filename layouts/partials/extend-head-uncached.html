@@ -1,13 +1,18 @@
 {{ $master := true }}
+{{ $gwu := false }}
 {{ with .CurrentSection }}
   {{ if .Params.microsite }}{{ $master = false }}{{ end }}
+  {{ if eq .Section "god-with-us" }}{{ $gwu = true }}{{ end }}
 {{ end }}
-{{ if $master }}
+{{ if or $master $gwu }}
   <script>
     document.documentElement.classList.remove("dark");
     document.documentElement.setAttribute("data-default-appearance", "light");
     document.documentElement.setAttribute("data-auto-appearance", "false");
   </script>
+{{ end }}
+{{ if $gwu }}
+  <meta name="theme-color" content="#06204F">
 {{ end }}
 {{ $section := .CurrentSection }}
 {{ if and $section $section.Params.microsite }}
