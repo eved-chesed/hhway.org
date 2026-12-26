@@ -1,13 +1,23 @@
 <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
   {{ $master := true }}
   {{ $gwu := false }}
+  {{ $moh := false }}
   {{ with .CurrentSection }}
     {{ if .Params.microsite }}{{ $master = false }}{{ end }}
     {{ if eq .Section "god-with-us" }}{{ $gwu = true }}{{ end }}
+    {{ if eq .Section "murray-on-humility" }}{{ $moh = true }}{{ end }}
   {{ end }}
   {{ $logoPath := .Site.Params.Logo }}
   {{ if or $master $gwu }}{{ $logoPath = "logo/wordmark-on-navy.png" }}{{ end }}
-  {{ if $logoPath }}
+  {{ if $moh }}
+    <div>
+      <a href="{{ "" | relLangURL }}" class="moh-wordmark">
+        <span class="sr-only">{{ .Site.Title | markdownify }}</span>
+        <span class="moh-wordmark__hum" aria-hidden="true">HUMBLE</span>
+        <span class="moh-wordmark__heart" aria-hidden="true">Heart</span>
+      </a>
+    </div>
+  {{ else if $logoPath }}
     {{ $logo := resources.Get $logoPath }}
     {{ if $logo }}
       <div>

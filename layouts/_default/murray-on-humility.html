@@ -1,0 +1,115 @@
+{{ define "main" }}
+  {{ $data := hugo.Data.murray }}
+  {{ $quotes := sort $data.quotes "rank" "asc" }}
+  {{ $pdf := $data.pdf_reference }}
+  {{ $book := $data.book_page }}
+  {{ $js := resources.Get "js/murray.js" | minify | fingerprint }}
+
+  <article class="moh-page">
+    <header class="moh-hero">
+      <div class="moh-hero__in">
+        <div class="moh-badge" aria-hidden="true">M</div>
+        <div class="moh-hero__copy">
+          <p class="moh-kicker"><a href="{{ "/" | relLangURL }}">Humble Heart</a></p>
+          <h1>Murray on Humility</h1>
+          <p class="moh-lede">100 verified quotes from Andrew Murray’s <em>Humility</em> (2016 Aneko Press revised edition).</p>
+          <aside class="moh-source" aria-labelledby="moh-source-heading">
+            <p id="moh-source-heading" class="moh-source__label">Reference &amp; Source</p>
+            <p class="moh-source__links">
+              <a href="{{ $pdf }}" target="_blank" rel="noopener">Read the full book PDF</a>
+              <span aria-hidden="true">·</span>
+              <a href="{{ $book }}" target="_blank" rel="noopener">Aneko Press — Humility</a>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <div class="moh-body" data-moh-browser>
+      <div class="moh-controls" role="search" aria-label="Browse quotes">
+        <div class="moh-controls__field">
+          <label for="moh-search">Search quotes</label>
+          <input id="moh-search" type="search" name="q" placeholder="Keyword" autocomplete="off" data-moh-search>
+        </div>
+        <div class="moh-controls__field">
+          <label for="moh-chapter">Chapter</label>
+          <select id="moh-chapter" name="chapter" data-moh-chapter>
+            <option value="">All chapters</option>
+            {{ range $data.chapters }}
+              <option value="{{ . }}">{{ . }}</option>
+            {{ end }}
+          </select>
+        </div>
+        <p class="moh-count" data-moh-count aria-live="polite">Showing {{ len $quotes }} of {{ len $quotes }} quotes</p>
+      </div>
+
+      <p class="moh-empty" data-moh-empty hidden>No quotes match that search.</p>
+
+      <ol class="moh-list">
+        {{ range $quotes }}
+          {{ $quote := . }}
+          {{ $rank := int $quote.rank }}
+          {{ $search := printf "%s %s %s #%d" $quote.quote $quote.chapter $quote.attribution $rank | lower }}
+          <li
+            class="moh-item"
+            id="{{ $quote.id }}"
+            data-moh-card
+            data-chapter="{{ $quote.chapter }}"
+            data-search="{{ $search }}">
+            <p class="moh-rank">#{{ $quote.rank }}</p>
+            <figure class="quote-card">
+              <blockquote>
+                <p class="quote">
+                  <span class="hang" aria-hidden="true">“</span>
+                  {{- if eq $quote.drop_kind "none" -}}
+                    {{ $quote.quote }}
+                  {{- else -}}
+                    <span class="cap">{{ $quote.drop }}</span>{{ $quote.tail }}
+                  {{- end -}}
+                  <span aria-hidden="true">”</span>
+                </p>
+                <p class="moh-meta">{{ $quote.chapter }} · PDF p. {{ $quote.pdf_page }}</p>
+                <footer class="attrib">{{ $quote.attribution }}</footer>
+                {{ if eq $quote.id "q03" }}
+                  <p class="moh-note">William Law quoted by Murray in Note A.</p>
+                {{ end }}
+              </blockquote>
+              <details class="moh-graphic">
+                <summary>View graphic</summary>
+                <div class="moh-graphic__slides {{ if gt $quote.slides 1 }}moh-graphic__slides--pair{{ end }}">
+                  {{ range $i, $img := $quote.images }}
+                    <img
+                      src="{{ printf "/murray-on-humility/img/%s" $img | relURL }}"
+                      width="800"
+                      height="1000"
+                      alt="Graphic for quote #{{ $quote.rank }}{{ if gt $quote.slides 1 }}{{ if eq $i 0 }}, first image{{ else }}, second image{{ end }}{{ end }}"
+                      loading="lazy"
+                      decoding="async">
+                  {{ end }}
+                </div>
+              </details>
+            </figure>
+          </li>
+        {{ end }}
+      </ol>
+    </div>
+
+    {{ partial "follow-along.html" (dict
+      "lede" "Follow along for daily Scripture & reflections"
+      "headingID" "moh-follow-along-heading"
+    ) }}
+
+    <section class="moh-notes" aria-labelledby="moh-notes-heading">
+      <h2 id="moh-notes-heading">Footnotes / Source note</h2>
+      <p>These quotes are taken from Andrew Murray, <cite>Humility</cite> (1895), in the 2016 Aneko Press revised edition. Each card lists the chapter and the PDF page of that edition.</p>
+      <p>Quote #3 is William Law quoted by Murray in Note A.</p>
+      <p>
+        <a href="{{ $pdf }}" target="_blank" rel="noopener">Read the full book PDF</a>
+        ·
+        <a href="{{ $book }}" target="_blank" rel="noopener">Aneko Press — Humility</a>
+      </p>
+    </section>
+  </article>
+
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
