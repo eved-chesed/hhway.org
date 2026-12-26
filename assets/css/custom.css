@@ -1373,6 +1373,10 @@ body.god-with-us-site :focus-visible {
 }
 
 /* Social follow — footer icons on every page, pill badges on home and God With Us. */
+#site-footer {
+  padding-bottom: 5.75rem;
+}
+
 .social-follow {
   margin: 0 0 1.15rem;
   color: var(--hh-ink);
@@ -1527,7 +1531,7 @@ body.god-with-us-site #site-footer .social-follow a:focus-visible {
 body.god-with-us-site .follow-along {
   box-sizing: border-box;
   width: min(42rem, calc(100% - 2.5rem));
-  margin: 1.75rem auto 0.35rem;
+  margin: 2rem auto 1.85rem;
 }
 
 body.god-with-us-site .follow-along__lede {
