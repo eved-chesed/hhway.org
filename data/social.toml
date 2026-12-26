@@ -1,0 +1,19 @@
+# Official Humble Heart accounts. Keep URLs exact.
+
+[[accounts]]
+  id = "x"
+  name = "X"
+  url = "https://x.com/HumbleHeartWay"
+  aria = "Follow Humble Heart on X"
+
+[[accounts]]
+  id = "instagram"
+  name = "Instagram"
+  url = "https://www.instagram.com/humbleheartway/"
+  aria = "Follow Humble Heart on Instagram"
+
+[[accounts]]
+  id = "tiktok"
+  name = "TikTok"
+  url = "https://www.tiktok.com/@humbleheartway"
+  aria = "Follow Humble Heart on TikTok"

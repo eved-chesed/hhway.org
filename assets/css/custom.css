@@ -1371,3 +1371,180 @@ body.god-with-us-site :focus-visible {
     padding-right: 8rem;
   }
 }
+
+/* Social follow — footer icons on every page, pill badges on home and God With Us. */
+.social-follow {
+  margin: 0 0 1.15rem;
+  color: var(--hh-ink);
+}
+
+.social-follow__label {
+  margin: 0 0 0.35rem;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hh-olive);
+}
+
+.social-follow__list,
+.follow-along__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-follow__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: currentColor;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.social-follow__icon,
+.follow-along__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-follow__icon svg,
+.follow-along__icon svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.social-follow__link:hover,
+.social-follow__link:focus-visible {
+  color: var(--series-accent);
+}
+
+.follow-along {
+  margin: 0.5rem 0 2.25rem;
+  text-align: center;
+}
+
+.follow-along__lede {
+  margin: 0 0 0.95rem;
+  font-family: "Spectral", "Iowan Old Style", Palatino, serif;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--hh-ink);
+}
+
+.follow-along__list {
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.follow-along__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 36, 28, 0.16);
+  background: var(--hh-paper);
+  color: var(--hh-ink);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.follow-along__pill:hover,
+.follow-along__pill:focus-visible {
+  border-color: var(--series-accent);
+  color: var(--series-accent);
+}
+
+body.master-site #site-footer .social-follow {
+  color: #14233b;
+}
+
+body.master-site #site-footer .social-follow__label {
+  color: #55627a;
+}
+
+body.master-site #site-footer .social-follow a,
+body.master-site #site-footer .social-follow a:hover {
+  color: #14233b;
+}
+
+body.master-site #site-footer .social-follow a:hover,
+body.master-site #site-footer .social-follow a:focus-visible {
+  color: #1f4e9c;
+}
+
+body.master-site .follow-along__lede {
+  color: #14233b;
+}
+
+body.master-site .follow-along__pill {
+  background: #eef2f7;
+  border-color: #c5cdd8;
+  color: #14233b;
+}
+
+body.master-site .follow-along__pill:hover,
+body.master-site .follow-along__pill:focus-visible {
+  border-color: #1f4e9c;
+  color: #1f4e9c;
+}
+
+body.god-with-us-site #site-footer .social-follow {
+  color: #d6e2f7;
+}
+
+body.god-with-us-site #site-footer .social-follow__label {
+  color: #d6e2f7;
+}
+
+body.god-with-us-site #site-footer .social-follow a,
+body.god-with-us-site #site-footer .social-follow a:hover {
+  color: #d6e2f7;
+}
+
+body.god-with-us-site #site-footer .social-follow a:hover,
+body.god-with-us-site #site-footer .social-follow a:focus-visible {
+  color: #ffffff;
+}
+
+body.god-with-us-site .follow-along {
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 2.5rem));
+  margin: 1.75rem auto 0.35rem;
+}
+
+body.god-with-us-site .follow-along__lede {
+  color: #ffffff;
+}
+
+body.god-with-us-site .follow-along__pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(214, 226, 247, 0.42);
+  color: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+body.god-with-us-site .follow-along__pill:hover,
+body.god-with-us-site .follow-along__pill:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #d6e2f7;
+  color: #ffffff;
+}
